@@ -10,6 +10,7 @@ export const ThemeProvider = ({ children }) => {
 
   useEffect(() => {
     const root = document.documentElement;
+    console.log("Dark mode:", isDarkMode);
     // Only toggle when needed
     if (isDarkMode && !root.classList.contains("dark")) {
       root.classList.add("dark");

@@ -24,12 +24,12 @@ export const generateDummyPosts = (count = 20) => {
 export const dummyUsers = [
   {
     id: 1,
-    name: 'John Doe',
-    email: 'john@example.com',
+    name: 'Harsh Chouhan',
+    email: 'Hari@example.com',
     avatar: 'https://i.pravatar.cc/150?img=1',
     bio: 'Full Stack Developer | React Enthusiast',
-    location: 'San Francisco, CA',
-    website: 'johndoe.dev',
+    location: 'Pune (MH), India',
+    website: 'harsh.dev',
     joinDate: '2023-01-15'
   },
   // Add more dummy users as needed
