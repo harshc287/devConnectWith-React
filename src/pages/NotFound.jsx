@@ -24,7 +24,7 @@ const NotFound = () => {
           </h1>
           
           <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
-            Sorry, we couldn't find the page you're looking for. The page might have been moved or deleted.
+            Sorry, we couldn't find the page you're looking for. The page might have been moved or delete.
           </p>
           
           <div className="space-y-4">
