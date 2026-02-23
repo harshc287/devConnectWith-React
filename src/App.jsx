@@ -10,6 +10,7 @@ import Login from './pages/Login';
 import Settings from './pages/Settings';
 import NotFound from './pages/NotFound';
 import './App.css';
+import PublicProfile from './pages/PublicProfile';
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/settings" element={<Settings />} />
                 <Route path="*" element={<NotFound />} />
+                <Route path="/profile/:id" element={<PublicProfile/>} />
               </Routes>
             </main>
           </div>

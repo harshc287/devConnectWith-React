@@ -1,99 +1,30 @@
-// src/context/AuthContext.jsx
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import  useLocalStorage  from '../hooks/useLocalStorage';
+import React, { createContext, useContext, useState } from "react";
+import useLocalStorage from "../hooks/useLocalStorage";
+import { loginAPI } from "../api/auth.api";
 
 const AuthContext = createContext();
-
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
-};
+export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useLocalStorage('devconnect-user', null);
+  const [user, setUser] = useLocalStorage("devconnect-user", null);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    // Check for stored user session on app start
-    const storedUser = localStorage.getItem('devconnect-user');
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (error) {
-        console.error('Error parsing stored user:', error);
-        localStorage.removeItem('devconnect-user');
-      }
-    }
-  }, [setUser]);
-
-  const login = async (email, password) => {
+  const login = async (username, password) => {
     setLoading(true);
-    // Simulate API call
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        const userData = {
-          id: 1,
-          name: 'John Doe',
-          email: email,
-          avatar: 'https://i.pravatar.cc/150?img=1',
-          bio: 'Full Stack Developer | React Enthusiast',
-          location: 'San Francisco, CA',
-          website: 'johndoe.dev',
-          joinDate: '2023-01-15'
-        };
-        setUser(userData);
-        setLoading(false);
-        resolve(userData);
-      }, 1500);
-    });
-  };
-
-  const signup = async (userData) => {
-    setLoading(true);
-    // Simulate API call
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        const newUser = {
-          id: Date.now(),
-          ...userData,
-          avatar: `https://i.pravatar.cc/150?img=${Math.floor(Math.random() * 70) + 1}`,
-          joinDate: new Date().toISOString().split('T')[0]
-        };
-        setUser(newUser);
-        setLoading(false);
-        resolve(newUser);
-      }, 1500);
-    });
+    const data = await loginAPI(username, password);
+    setUser(data);
+    setLoading(false);
   };
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem('devconnect-user');
-  };
-
-  const updateProfile = (updatedData) => {
-    setUser(prev => {
-      const updatedUser = { ...prev, ...updatedData };
-      localStorage.setItem('devconnect-user', JSON.stringify(updatedUser));
-      return updatedUser;
-    });
-  };
-
-  const value = {
-    user,
-    login,
-    signup,
-    logout,
-    updateProfile,
-    loading,
-    isAuthenticated: !!user
+    localStorage.clear();
   };
 
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider
+      value={{ user, login, logout, loading, isAuthenticated: !!user }}
+    >
       {children}
     </AuthContext.Provider>
   );
